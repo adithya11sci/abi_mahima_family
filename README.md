@@ -34,19 +34,14 @@ environment variables, no backend.
 
 ## The two parent portraits
 
-`photos/parents-bride.jpg` is the family's own studio photograph, cropped to a 1200×1240 frame.
+Both are the families' own studio photographs, so the pair needed matching rather than
+rebuilding. In each the father's head measures about 220 px, so they are cropped at 1:1 with
+no rescaling — same 900×1240 frame, same head size, same headroom (70 px above the hair),
+each centred on the couple. A small replicated strip fills the top edge where the crop ran
+past the original, and brightness is nudged just over half way toward the brighter of the two
+so neither looks dim beside the other. Nothing else is altered.
 
-`photos/parents-groom.jpg` was **made to match it**. The groom's parents were photographed at
-home on their wedding anniversary, against a wall and pink curtains. To sit beside the studio
-portrait they were cut out of that photograph (OpenCV GrabCut), colour-graded to the studio's
-warmth and brightness, and composited onto the *same gold backdrop*, lifted pixel-for-pixel
-from the bride's parents' photograph, with a matching vignette and a soft contact shadow.
-
-It is a real photograph of them, re-staged — nothing was invented or repainted. Look closely
-at full size and you can still find a sliver or two of the original room near the hair. At the
-size the page shows them, the pair reads as one matched set.
-
-The originals are kept in `assets/` so the work can be redone.
+The originals are in `assets/`; the crop is reproducible from the measurements above.
 
 ## Content taken from the printed card
 
