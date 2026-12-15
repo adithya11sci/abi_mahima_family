@@ -43,6 +43,19 @@ so neither looks dim beside the other. Nothing else is altered.
 
 The originals are in `assets/`; the crop is reproducible from the measurements above.
 
+## The couple photos
+
+`photos/bride.jpg` is the same portrait the couple's site uses.
+
+`photos/groom.jpg` was cropped out of a screenshot of that site
+(`assets/src-groom-solo-screenshot.png`), because the original lives on Google Drive and
+this machine had no network access to fetch it. It is therefore **lower resolution than it
+should be** — 360x480 upscaled to 600x800. To replace it with the full-size original, download
+
+    https://lh3.googleusercontent.com/d/1YzSHD9-aIMSQbV87FIcb_FpbfxLNMfI6=w1600
+
+and save it over `photos/groom.jpg`, cropped to 3:4. Nothing else needs to change.
+
 ## Content taken from the printed card
 
 - **Muhurtham** — Monday 1 Feb 2027, 6:00 – 7:20 a.m., Sri Venkatachalapathi Palace, Veppampattu

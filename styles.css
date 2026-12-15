@@ -132,7 +132,7 @@ img{max-width:100%;display:block}
 .who-img{width:100%;max-width:230px;margin:0 auto clamp(9px,2vw,16px);aspect-ratio:3/4;overflow:hidden;
   border-radius:50% 50% clamp(9px,1.8vw,18px) clamp(9px,1.8vw,18px)/34% 34% clamp(9px,1.8vw,18px) clamp(9px,1.8vw,18px);
   border:clamp(2px,.5vw,3px) solid var(--gold-300);box-shadow:var(--glow)}
-.who-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.who-img img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .who-img.crest{display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-100),var(--gold-200))}
 .who-img.crest span{font-family:var(--script);font-size:clamp(2.4rem,9vw,5rem);color:var(--gold-600)}  /* fallback if a photo is ever removed */
 .who-tag{font-size:clamp(.48rem,1.5vw,.64rem);font-weight:800;letter-spacing:clamp(.08em,.45vw,.22em);text-transform:uppercase;color:var(--gold-600)}
