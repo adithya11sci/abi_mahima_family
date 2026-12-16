@@ -28,9 +28,50 @@
       setTimeout(function () { gate.remove(); }, 1800);
     }
     $('#gateBtn').addEventListener('click', openGate);
-    gate.addEventListener('click', openGate);
-    setTimeout(openGate, 2600);               // opens by itself; a tap opens it sooner
+    gate.addEventListener('click', openGate);   // the whole curtain is forgiving too
+  }                                             // nothing opens on its own: it waits for a tap
+
+  /* ── parent names: one line each, every card at the same size ────────── */
+  var MAXPX = 24, MINPX = 13, MINSCALE = 0.72;
+  function fitNames() {
+    var heads = $$('.fam-ta');
+    if (!heads.length) return;
+    // measure clean: full size, no condensing
+    heads.forEach(function (h) { h.style.fontSize = MAXPX + 'px'; });
+    $$('.fam-ta .nm').forEach(function (n) { n.style.transform = 'none'; });
+
+    // one shared size, driven by the longest name in any card
+    var ratio = 1;
+    heads.forEach(function (h) {
+      var avail = h.clientWidth;
+      if (!avail) return;
+      $$('.nm', h).forEach(function (n) {
+        if (n.scrollWidth) ratio = Math.min(ratio, avail / n.scrollWidth);
+      });
+    });
+    var size = Math.max(MINPX, Math.round(MAXPX * ratio * 10) / 10);
+    heads.forEach(function (h) { h.style.fontSize = size + 'px'; });
+
+    // Shrinking alone would drop the longest name under 11px on a small phone —
+    // smaller than the English line beneath it. Hold the size and condense instead.
+    heads.forEach(function (h) {
+      var avail = h.clientWidth;
+      if (!avail) return;
+      $$('.nm', h).forEach(function (n) {
+        var w = n.scrollWidth;
+        var s = w > avail ? Math.max(MINSCALE, avail / w) : 1;
+        n.style.transform = s < 1 ? 'scaleX(' + s.toFixed(3) + ')' : 'none';
+      });
+    });
   }
+  var fitTimer;
+  function fitSoon() { clearTimeout(fitTimer); fitTimer = setTimeout(fitNames, 120); }
+  fitNames();
+  window.addEventListener('resize', fitSoon);
+  window.addEventListener('orientationchange', fitSoon);
+  // Tamil glyph widths are only known once the webfont lands
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+  window.addEventListener('load', fitNames);
 
   /* ── countdown to the muhurtham ──────────────────────── */
   var TARGET = new Date('2027-02-01T06:00:00+05:30').getTime();
