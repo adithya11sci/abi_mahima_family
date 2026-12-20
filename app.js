@@ -32,7 +32,7 @@
   }                                             // nothing opens on its own: it waits for a tap
 
   /* ── parent names: one line each, every card at the same size ────────── */
-  var MAXPX = 24, MINPX = 13, MINSCALE = 0.72;
+  var MAXPX = 24, MINPX = 13, MINSCALE = 0.72, EDGE = 14;   // EDGE keeps names off the card's inner rule
   function fitNames() {
     var heads = $$('.fam-ta');
     if (!heads.length) return;
@@ -43,22 +43,30 @@
     // one shared size, driven by the longest name in any card
     var ratio = 1;
     heads.forEach(function (h) {
-      var avail = h.clientWidth;
-      if (!avail) return;
+      var avail = h.clientWidth - EDGE;
+      if (avail <= 0) return;
       $$('.nm', h).forEach(function (n) {
-        if (n.scrollWidth) ratio = Math.min(ratio, avail / n.scrollWidth);
+        var w = n.getBoundingClientRect().width;
+        if (w) ratio = Math.min(ratio, avail / w);
       });
     });
-    var size = Math.max(MINPX, Math.round(MAXPX * ratio * 10) / 10);
+    // `ideal` is the size that would fit with no condensing at all.
+    // Above MINPX we just use it. Below, we hold the size up to MINPX and make up
+    // the difference by condensing -- but never past MINSCALE, so on a 320px screen
+    // the size has to come down the rest of the way or the name breaks the border.
+    var ideal = MAXPX * ratio;
+    var size = ideal >= MINPX ? Math.min(MAXPX, ideal)
+                              : Math.min(MINPX, ideal / MINSCALE);
+    size = Math.round(size * 10) / 10;
     heads.forEach(function (h) { h.style.fontSize = size + 'px'; });
 
     // Shrinking alone would drop the longest name under 11px on a small phone —
     // smaller than the English line beneath it. Hold the size and condense instead.
     heads.forEach(function (h) {
-      var avail = h.clientWidth;
-      if (!avail) return;
+      var avail = h.clientWidth - EDGE;
+      if (avail <= 0) return;
       $$('.nm', h).forEach(function (n) {
-        var w = n.scrollWidth;
+        var w = n.getBoundingClientRect().width;
         var s = w > avail ? Math.max(MINSCALE, avail / w) : 1;
         n.style.transform = s < 1 ? 'scaleX(' + s.toFixed(3) + ')' : 'none';
       });

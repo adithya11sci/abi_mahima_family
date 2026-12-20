@@ -34,27 +34,26 @@ environment variables, no backend.
 
 ## The two parent portraits
 
-Both are the families' own studio photographs, so the pair needed matching rather than
-rebuilding. In each the father's head measures about 220 px, so they are cropped at 1:1 with
-no rescaling — same 900×1240 frame, same head size, same headroom (70 px above the hair),
-each centred on the couple. A small replicated strip fills the top edge where the crop ran
-past the original, and brightness is nudged just over half way toward the brighter of the two
-so neither looks dim beside the other. Nothing else is altered.
+Both are studio photographs, matched by cropping into the same 900x1240 frame with 70px of
+headroom above the father's hair and each centred on its couple.
 
-The originals are in `assets/`; the crop is reproducible from the measurements above.
+The bride's parents' photo carries a 220px head and is used at native scale. The groom's
+parents' photo is framed tighter (270px head), so it is taken at 0.90 -- close enough to pair,
+while keeping the whole couple inside 900px. That leaves 52px to fill above and 36px below;
+the fill is a replicated edge, blurred, then blended back with an alpha that fades to zero
+inside the real photo, because a hard-edged blur left a visible seam.
+
+Originals are in `assets/`.
 
 ## The couple photos
 
-`photos/bride.jpg` is the same portrait the couple's site uses.
+Both come from the same shoot, against the same curtain, so they pair without editing.
+Their faces measure within 5px of each other (hairline to chin), so neither is rescaled
+relative to the other; both are taken at 0.85 and cropped 600x800 with the **eye line at 45%**
+of the frame. Aligning eyes rather than hair tops matters here -- his hair is far taller than
+hers, and matching hair tops would have pushed his face down the frame.
 
-`photos/groom.jpg` was cropped out of a screenshot of that site
-(`assets/src-groom-solo-screenshot.png`), because the original lives on Google Drive and
-this machine had no network access to fetch it. It is therefore **lower resolution than it
-should be** — 360x480 upscaled to 600x800. To replace it with the full-size original, download
-
-    https://lh3.googleusercontent.com/d/1YzSHD9-aIMSQbV87FIcb_FpbfxLNMfI6=w1600
-
-and save it over `photos/groom.jpg`, cropped to 3:4. Nothing else needs to change.
+600x800 is the `.who-img` frame exactly, so `object-fit` never re-crops them.
 
 ## Content taken from the printed card
 
