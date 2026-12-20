@@ -90,7 +90,7 @@ img{max-width:100%;display:block}
     radial-gradient(circle at 60px 10px,#E8A33C 7px,transparent 8px),
     radial-gradient(circle at 84px 22px,#2F5641 6px,transparent 7px);
   background-size:96px 46px;background-repeat:repeat-x;opacity:.9}
-.deity{font-size:.84rem;color:var(--gold-600);margin-bottom:12px}
+.deity{font-size:.84rem;color:var(--gold-600);margin-bottom:12px;line-height:1.75}
 .hero-ta{font-size:clamp(2rem,8.5vw,3.4rem);font-weight:700;color:var(--wine-700);margin-top:4px}
 .hero-en{font-family:var(--serif);font-size:.95rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-600);margin-top:2px}
 .kural{max-width:600px;margin:30px auto;padding:22px 20px;border:1px solid rgba(207,169,106,.4);border-radius:20px;background:rgba(255,253,249,.72);box-shadow:var(--shadow)}
