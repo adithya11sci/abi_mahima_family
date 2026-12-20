@@ -60,16 +60,22 @@
     size = Math.round(size * 10) / 10;
     heads.forEach(function (h) { h.style.fontSize = size + 'px'; });
 
-    // Shrinking alone would drop the longest name under 11px on a small phone —
+    // Shrinking alone would drop the longest name under 11px on a small phone -
     // smaller than the English line beneath it. Hold the size and condense instead.
+    // One scale for every name, not one each: two names in a card squeezed by
+    // different amounts read as uneven, even though both are centred.
+    var scale = 1;
     heads.forEach(function (h) {
       var avail = h.clientWidth - EDGE;
       if (avail <= 0) return;
       $$('.nm', h).forEach(function (n) {
         var w = n.getBoundingClientRect().width;
-        var s = w > avail ? Math.max(MINSCALE, avail / w) : 1;
-        n.style.transform = s < 1 ? 'scaleX(' + s.toFixed(3) + ')' : 'none';
+        if (w > avail) scale = Math.min(scale, avail / w);
       });
+    });
+    scale = Math.max(MINSCALE, scale);
+    $$('.fam-ta .nm').forEach(function (n) {
+      n.style.transform = scale < 1 ? 'scaleX(' + scale.toFixed(3) + ')' : 'none';
     });
   }
   var fitTimer;
