@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
   transition:opacity .7s ease}
 .gate.open .gate-card{opacity:0}
 .gate-om{font-size:1.8rem;color:var(--gold-300)}
-.gate-deity{font-size:.82rem;color:var(--gold-200);margin-top:8px}
+.gate-deity{font-size:.82rem;color:var(--gold-200);margin-top:8px;line-height:1.75}
 .gate-title{font-size:clamp(1.6rem,7vw,2.3rem);color:var(--gold-100);font-weight:700;margin-top:6px}
 .gate-names{font-family:var(--script);font-size:clamp(1.5rem,6vw,2rem);color:var(--gold-300)}
 .gate-names em{font-family:var(--serif);font-size:.6em;font-style:italic;color:var(--ivory-200);padding:0 6px}
