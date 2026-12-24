@@ -26,10 +26,46 @@
       gate.classList.add('open');
       document.body.classList.remove('locked');
       setTimeout(function () { gate.remove(); }, 1800);
+      playSong();
     }
     $('#gateBtn').addEventListener('click', openGate);
     gate.addEventListener('click', openGate);   // the whole curtain is forgiving too
   }                                             // nothing opens on its own: it waits for a tap
+
+  /* -- the song --------------------------------------------
+     A browser will not start audio on its own, so it starts on the same tap
+     that opens the curtains. If the file is missing the promise rejects and
+     the whole thing quietly disappears: the invitation never depends on it. */
+  var song = $('#song'), musicBtn = $('#musicBtn');
+  function playSong() {
+    if (!song) return;
+    song.volume = 0;
+    var go = song.play();
+    if (!go || !go.then) { fadeIn(); return; }
+    go.then(function () {
+      fadeIn();
+      if (musicBtn) { musicBtn.hidden = false; musicBtn.classList.remove("off"); }
+    }, function () {
+      if (musicBtn) musicBtn.hidden = true;     // no file, or the browser said no
+    });
+  }
+  function fadeIn() {
+    var t0 = Date.now();
+    (function step() {
+      var k = Math.min(1, (Date.now() - t0) / 1600);
+      song.volume = k * 0.55;                   // soft: it sits under the page, not over it
+      if (k < 1 && !song.paused) requestAnimationFrame(step);
+    })();
+  }
+  if (musicBtn) {
+    musicBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (song.paused) { song.play(); fadeIn(); }
+      else song.pause();
+      musicBtn.classList.toggle('off', song.paused);
+      musicBtn.setAttribute('aria-label', song.paused ? 'Play the song' : 'Pause the song');
+    });
+  }
 
   /* ── parent names: one line each, every card at the same size ────────── */
   var MAXPX = 24, MINPX = 13, MINSCALE = 0.72, EDGE = 14;   // EDGE keeps names off the card's inner rule

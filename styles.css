@@ -220,3 +220,17 @@ img{max-width:100%;display:block}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* the song: a small gold note the family can silence */
+.music{position:fixed;right:clamp(12px,3vw,22px);bottom:clamp(12px,3vw,22px);z-index:60;
+  width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(207,169,106,.6);
+  border-radius:50%;cursor:pointer;background:rgba(74,15,37,.9);
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.6);transition:transform .2s ease,opacity .2s ease}
+.music:hover{transform:scale(1.06)}
+.music[hidden]{display:none}
+.music-ico{width:18px;height:18px;background:var(--gold-300);
+  -webkit-mask:var(--note) center/contain no-repeat;mask:var(--note) center/contain no-repeat}
+.music.off .music-ico{opacity:.45}
+.music.off::after{content:"";position:absolute;left:9px;top:21px;width:26px;height:1.5px;background:var(--gold-300);
+  transform:rotate(-45deg);border-radius:2px}
+:root{--note:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z'/%3E%3C/svg%3E")}
