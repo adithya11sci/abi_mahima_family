@@ -46,7 +46,13 @@
       fadeIn();
       if (musicBtn) { musicBtn.hidden = false; musicBtn.classList.remove("off"); }
     }, function () {
-      if (musicBtn) musicBtn.hidden = true;     // no file, or the browser said no
+      // The browser refused the start -- an iPhone on silent will. Leave the button
+      // sitting there switched off so it can be tapped by hand. Only a real failure
+      // to load the file takes it away, because then there is nothing to tap for.
+      if (musicBtn) musicBtn.hidden = !!song.error;
+    });
+    song.addEventListener('error', function () {
+      if (musicBtn) musicBtn.hidden = true;
     });
   }
   function fadeIn() {
